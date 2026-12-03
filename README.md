@@ -5,7 +5,7 @@
 <p align="center">
   <img src="docs/demo.gif" width="560" alt="Finishing map 1 on the Spartan-3E board: AABB / CCDD revealed pair by pair, then the scrolling Win! message">
 </p>
-<p align="center"><sub>Last pairs of a game on the Spartan-3E Starter Kit, ending with the scrolling “Win!” message (9.5 s clip, also as <a href="docs/demo_clip.mp4">MP4</a>). Full demo video: <i>link to be added</i>.</sub></p>
+<p align="center"><sub>Last pairs of a game on the Spartan-3E Starter Kit, ending with the scrolling “Win!” message.</sub></p>
 
 ## Overview
 
@@ -189,8 +189,7 @@ fpga-memory-card-game/
 │   ├── fsmd_part2.png
 │   ├── board_maps.png         # card numbering and the four layouts
 │   ├── lcd_cursor_wrap.png    # DDRAM addresses and cross-row cursor paths
-│   ├── demo.gif               # 9.5 s clip from the board demo
-│   └── demo_clip.mp4
+│   └── demo.gif               # 9.5 s clip from the board demo
 ├── Makefile                   # make lint / make sim
 └── LICENSE                    # MIT
 ```

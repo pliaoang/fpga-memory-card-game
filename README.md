@@ -97,37 +97,6 @@ The design was demonstrated on a Digilent Spartan-3E Starter Kit (XC3S500E).
 | SW1 | Map 3 | `A B C D` | `A B C D` |
 | SW0 | Map 4 | `D D A B` | `B A C C` |
 
-### Verification
-
-| Check | Tool | Result |
-|---|---|---|
-| Parse + elaborate full design (top `lcd_test`) | Icarus Verilog 11.0, `-g2005 -Wall` | Pass, no warnings |
-| Parse + elaborate full design | Vivado 2025.1 `xvlog` / `xelab` | Pass |
-| Self-checking testbench [`sim/tb_memory_game.v`](sim/tb_memory_game.v) | Icarus Verilog 11.0 | **PASS**: all screen, cursor and LED checks |
-
-The testbench drives the game core with one-clock button ticks, as the debouncers deliver them. It also contains a behavioural model of the HD44780-compatible LCD: the 4-bit bus with nibble pairing and the 8-bit → 4-bit re-sync, the 2 × 40 DDRAM, cursor/display shift and clear. With this model it can check the text that would appear on the 16×2 screen. The waits are time-compressed by fast-forwarding the timing counters. The order and content of the LCD writes are unchanged.
-
-| Scenario | Checked |
-|---|---|
-| Map 1, full game | Title, map prompt, face-up board, hidden board with blinking cursor. Cursor wrap 0 → 7 → 0 and 3 → 4 → 3 (DDRAM address and LEDs). All four pairs, then **Win!** and the marquee shift. |
-| Map 3, wrong pair | A vs B → **Game Over!!!** |
-| Map 1, same card twice | Confirms that the RTL counts opening the same card twice as a pair (it does not compare positions) |
-
-```text
-=== Scenario 1: map 1 (AABB / CCDD), cursor wrap, win ===
-  ok   S2  memorise board           |AABB            |
-                                    |CCDD            |
-  ok   cursor on card 7 (DDRAM 0x43, LEDs 111)
-  ok   cursor on card 0 (DDRAM 0x00, LEDs 000)
-  ...
-  ok   S13 win message              |      Win!      |
-  ok   S14 marquee (3 shifts)       |   Win!         |
-=== Scenario 2: map 3 (ABCD / ABCD), mismatch -> game over ===
-  ok   S12 game over                |      Game      |
-                                    |     Over!!!    |
-PASS: all checks passed
-```
-
 ## Usage
 
 ### Controls (Spartan-3E Starter Kit)
@@ -152,22 +121,6 @@ To play: press **reset**, wait for *Enter Map Choice:*, turn on one map switch, 
 
 `strataflash_ce` has no `LOC` in the UCF; the original build let ISE place it. To drive the StrataFlash chip-enable high on purpose (it shares the LCD data lines), add a `LOC` for SF_CE0 from the board user guide.
 
-### Simulate
-
-Requires [Icarus Verilog](https://steveicarus.github.io/iverilog/).
-
-```bash
-make lint   # parse + elaborate the full design
-make sim    # run the self-checking testbench (prints PASS / FAIL)
-```
-
-Without `make`:
-
-```bash
-iverilog -g2005 -Wall -o sim/tb.vvp sim/tb_memory_game.v rtl/lcd.v
-vvp -n sim/tb.vvp          # add +vcd to dump sim/tb_memory_game.vcd
-```
-
 ## Project Structure
 
 ```text
@@ -178,14 +131,11 @@ fpga-memory-card-game/
 │   └── debounce_explicit.v    # FSMD push-button debouncer (~42 ms)
 ├── constraints/
 │   └── lcd.ucf                # Spartan-3E Starter Kit pins, 50 MHz clock constraint
-├── sim/
-│   └── tb_memory_game.v       # self-checking testbench with an HD44780 LCD model
 ├── docs/
 │   ├── fsmd_part1.png         # FSMD state diagram (from the design notes)
 │   ├── fsmd_part2.png
 │   ├── board_maps.png         # card numbering and the four layouts
 │   ├── lcd_cursor_wrap.png    # DDRAM addresses and cross-row cursor paths
 │   └── demo.gif               # 9.5 s clip from the board demo
-├── Makefile                   # make lint / make sim
 └── LICENSE                    # MIT
 ```

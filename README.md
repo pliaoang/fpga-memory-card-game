@@ -18,8 +18,6 @@ A two-row memory game implemented entirely in RTL: no soft processor, no IP core
 
 **Motivation:** practise FSMD (finite-state machine with datapath) design on a real board. The design drives a slow external peripheral at the bit level: it controls a 4-bit LCD bus, meets the controller's timing, and keeps track of DDRAM addresses and cursor movement in hardware.
 
-**My contribution (individual project):** game rules and card layouts, the 18-state game FSMD, the LCD command sequencer, the pin constraints and the on-board demo. The button debouncer is adapted from Listing 6.1 of P. P. Chu, *FPGA Prototyping by Verilog Examples*. For this repository I also added a self-checking testbench with an LCD model ([Verification](#verification)).
-
 ## Method
 
 ### Architecture

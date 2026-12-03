@@ -86,7 +86,7 @@ In 2-line mode the DDRAM rows are `0x00–0x27` and `0x40–0x67`. The cursor-sh
 
 ### On the board
 
-The design was demonstrated on a Digilent Spartan-3E Starter Kit (XC3S500E). The demo plays all four maps through to both the **Win!** and the **Game Over!!!** endings. The cursor position is also shown in binary on LEDs LD2..LD0.
+The design was demonstrated on a Digilent Spartan-3E Starter Kit (XC3S500E).
 
 <p align="center"><img src="docs/board_maps.png" width="360" alt="Card position numbering and the four card layouts"></p>
 

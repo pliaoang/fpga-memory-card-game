@@ -1,4 +1,4 @@
-// Listing 6.1
+// Listing 6.1 of P. P. Chu, "FPGA Prototyping by Verilog Examples" (Wiley, 2008)
 module debounce_explicit
     (
         input wire clk, reset,

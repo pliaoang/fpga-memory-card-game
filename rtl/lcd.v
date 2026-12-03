@@ -11,7 +11,7 @@ module lcd(
         output reg [2:0] position_reg
     );
 
-    reg [25:0] count;	// 23-bit count, 0-(2^23-1), less than 0.2 second
+    reg [25:0] count;	// timing counter: count[17] drives LCD_E, count[24:18] (or [25:18]) indexes the nibble sequence (one nibble per 2^18 clocks = 5.24 ms)
     reg [25:0] count_next;
     reg [5:0] code;	// 6-bits different signals to give out
     reg lcd_en_next;	// lcd_en_next LCD rate @ about 200Hz
@@ -60,7 +60,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:
@@ -245,7 +245,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:
@@ -334,7 +334,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:
@@ -367,7 +367,7 @@ module lcd(
                     end
                 endcase
             end
-            5: begin // !!! transfer station
+            5: begin // hub state: poll buttons / win condition / pair check
                 if (correct_cnt == 4) begin // if open all card correct
                     state_next = 13;
                 end
@@ -395,7 +395,7 @@ module lcd(
                             position_next = 3;
                             state_next = 7;
                         end
-                        else begin // very special add!!!!!!
+                        else begin // special case 0 -> 7: wrap by shifting the cursor RIGHT 43 times (see state 8)
                             position_next = 7;
                             state_next = 8;
                         end
@@ -439,172 +439,172 @@ module lcd(
                     0:
                         code = 6'h01;
                     1:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     default: begin
                         count_next = 0;
                         state_next = 5;
                     end
                 endcase
             end
-            7: begin // moving cursor(many step)
+            7: begin // moving cursor across rows (37 shifts, 3 <-> 4 and 7 -> 0)
                 count_next = count + 1;
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     0:
                         code = 6'h01;
                     1:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     2:
                         code = 6'h01;
                     3:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     4:
                         code = 6'h01;
                     5:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     6:
                         code = 6'h01;
                     7:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     8:
                         code = 6'h01;
                     9:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     10:
                         code = 6'h01;
                     11:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     12:
                         code = 6'h01;
                     13:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     14:
                         code = 6'h01;
                     15:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     16:
                         code = 6'h01;
                     17:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     18:
                         code = 6'h01;
                     19:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     20:
                         code = 6'h01;
                     21:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     22:
                         code = 6'h01;
                     23:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     24:
                         code = 6'h01;
                     25:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     26:
                         code = 6'h01;
                     27:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     28:
                         code = 6'h01;
                     29:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     30:
                         code = 6'h01;
                     31:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     32:
                         code = 6'h01;
                     33:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     34:
                         code = 6'h01;
                     35:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     36:
                         code = 6'h01;
                     37:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     38:
                         code = 6'h01;
                     39:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     40:
                         code = 6'h01;
                     41:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     42:
                         code = 6'h01;
                     43:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     44:
                         code = 6'h01;
                     45:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     46:
                         code = 6'h01;
                     47:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     48:
                         code = 6'h01;
                     49:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     50:
                         code = 6'h01;
                     51:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     52:
                         code = 6'h01;
                     53:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     54:
                         code = 6'h01;
                     55:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     56:
                         code = 6'h01;
                     57:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     58:
                         code = 6'h01;
                     59:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     60:
                         code = 6'h01;
                     61:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     62:
                         code = 6'h01;
                     63:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     64:
                         code = 6'h01;
                     65:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     66:
                         code = 6'h01;
                     67:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     68:
                         code = 6'h01;
                     69:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     70:
                         code = 6'h01;
                     71:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     72:
                         code = 6'h01;
                     73:
-                        code = {2'h0, direction*4};
+                        code = {2'h0, direction*4'd4};
                     default: begin
                         count_next = 0;
                         state_next = 5;
                     end
                 endcase
             end
-            8: begin // move many many step
+            8: begin // moving cursor 0 -> 7 (43 right shifts)
                 count_next = count + 1;
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
@@ -848,7 +848,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [25:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:
@@ -945,7 +945,7 @@ module lcd(
                         code = 6'h2A;
                     45:
                         code = 6'h20;
-                    46: // second times
+                    46: // second copy of the text, for the scrolling marquee
                         code = 6'h2A;
                     47:
                         code = 6'h20;
@@ -1154,7 +1154,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:
@@ -1343,7 +1343,7 @@ module lcd(
                 lcd_en_next = count[17];
                 case (count [24:18]) // every 2^19 clocks = 10 ms (0 for 5 ms, 1 for 5 ms)
                     //////////////////////////////
-                    // power-on initializatoin sequence
+                    // power-on initialization sequence
                     0:
                         code = 6'h03;
                     1:

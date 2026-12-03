@@ -9,7 +9,7 @@ NET "clk" LOC = "C9" | IOSTANDARD = LVTTL;
 #
 #
 
-# push bottom
+# push buttons
 
 NET "shift_R"  LOC = "H13" | IOSTANDARD = LVTTL | PULLDOWN;
 NET "shift_L"  LOC = "D18" | IOSTANDARD = LVTTL | PULLDOWN;

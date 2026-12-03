@@ -1,0 +1,55 @@
+# Xilinx ISE / Vivado outputs
+*.bit
+*.bin
+*.mcs
+*.ncd
+*.ngd
+*.ngc
+*.ngr
+*.pcf
+*.twr
+*.twx
+*.par
+*.xrpt
+*.xwbt
+*.log
+*.jou
+*.str
+*.cmd_log
+*.lso
+*.prj
+*.syr
+*.bld
+*.map
+*.mrp
+*.unroutes
+*.pad
+*.ptwx
+*.xpi
+xst/
+_xmsgs/
+iseconfig/
+xlnx_auto_0_xdb/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+.Xil/
+xsim.dir/
+webtalk*
+
+# simulation
+*.vvp
+*.vcd
+*.fst
+*.wdb
+
+# media (full demo video is hosted elsewhere)
+*.mov
+*.zip
+
+# OS / editor
+desktop.ini
+.DS_Store
+.vscode/

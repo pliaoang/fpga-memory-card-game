@@ -1,0 +1,49 @@
+#
+# Period constraint for 50MHz operation
+#
+NET "clk" PERIOD = 20.0ns HIGH 50%;
+#
+# soldered 50MHz Clock.
+# 
+NET "clk" LOC = "C9" | IOSTANDARD = LVTTL;
+#
+#
+
+# push bottom
+
+NET "shift_R"  LOC = "H13" | IOSTANDARD = LVTTL | PULLDOWN;
+NET "shift_L"  LOC = "D18" | IOSTANDARD = LVTTL | PULLDOWN;
+NET "reset" LOC = "K17" | IOSTANDARD = LVTTL | PULLDOWN;
+
+# ROT center
+NET "enter" LOC = "V16" | IOSTANDARD = LVTTL | PULLDOWN;
+
+# LCD display
+# Very slow so can use lowest drive strength. 
+#
+NET "LCD_RS"   LOC = "L18" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "LCD_RW"   LOC = "L17" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "LCD_E"    LOC = "M18" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "data<0>" LOC = "R15" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "data<1>" LOC = "R16" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "data<2>" LOC = "P17" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+NET "data<3>" LOC = "M15" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 2;
+
+
+
+# Simple LEDs 
+# Require only 3.5mA. 
+#
+NET "position_reg<0>" LOC = "F12" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 4;
+NET "position_reg<1>" LOC = "E12" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 4;
+NET "position_reg<2>" LOC = "E11" | IOSTANDARD = LVTTL | SLEW = SLOW | DRIVE = 4;
+
+
+
+# Simple switches 
+# Pull UP resistors used to stop floating condition during switching. 
+#
+NET "map<0>" LOC = "L13" | IOSTANDARD = LVTTL | PULLUP;
+NET "map<1>" LOC = "L14" | IOSTANDARD = LVTTL | PULLUP;
+NET "map<2>" LOC = "H18" | IOSTANDARD = LVTTL | PULLUP;
+NET "map<3>" LOC = "N17" | IOSTANDARD = LVTTL | PULLUP;

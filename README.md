@@ -1,6 +1,6 @@
 # FPGA Memory Card Game — a card-flipping memory game in Verilog on a Spartan-3E, drawn on the 16×2 character LCD
 
-> Course: FPGA System Design (U3027), National Taipei University, Spring 2023 | Individual
+> **Course:** FPGA System Design (U3027), National Taipei University, Spring 2023  |  Individual
 
 <p align="center">
   <img src="docs/demo.gif" width="560" alt="Finishing map 1 on the Spartan-3E board: AABB / CCDD revealed pair by pair, then the scrolling Win! message">

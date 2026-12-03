@@ -24,17 +24,7 @@ A two-row memory game implemented entirely in RTL: no soft processor, no IP core
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    BTN["BTN_EAST / BTN_WEST<br/>rotary push"] --> DB["debounce_explicit ×3<br/>(~42 ms, 1-clock tick)"]
-    DB --> CORE
-    SW["SW3..SW0<br/>(map select)"] --> CORE
-    subgraph CORE["lcd: game FSMD + LCD sequencer"]
-        FSM["control FSM<br/>18 states"] <--> DP["datapath<br/>board[95:0], cursor, card1/card2,<br/>open_cnt, correct_cnt, timers"]
-    end
-    CORE -->|"E, RS, RW, D[3:0]"| LCD["16×2 character LCD<br/>(HD44780-compatible)"]
-    CORE -->|"cursor index"| LED["LD2..LD0"]
-```
+![Design architecture](docs/architecture.png)
 
 `lcd_top.v` (module `lcd_test`) instantiates three debouncers and the game core `lcd.v`. All logic runs on the 50 MHz on-board clock.
 

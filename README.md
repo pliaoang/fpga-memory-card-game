@@ -2,8 +2,6 @@
 
 > Course: FPGA System Design (U3027), National Taipei University, Spring 2023 | Individual
 
-**Design notes (PDF):** [docs/report.pdf](docs/report.pdf): hand-drawn FSMD state diagram, the four card layouts and the LCD cursor-addressing notes.
-
 <p align="center">
   <img src="docs/demo.gif" width="560" alt="Finishing map 1 on the Spartan-3E board: AABB / CCDD revealed pair by pair, then the scrolling Win! message">
 </p>
@@ -197,7 +195,6 @@ fpga-memory-card-game/
 ├── sim/
 │   └── tb_memory_game.v       # self-checking testbench with an HD44780 LCD model
 ├── docs/
-│   ├── report.pdf             # design notes: FSMD diagram, card maps, LCD addressing
 │   ├── fsmd_part1.png         # FSMD state diagram (from the design notes)
 │   ├── fsmd_part2.png
 │   ├── board_maps.png         # card numbering and the four layouts

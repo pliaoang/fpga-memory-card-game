@@ -128,8 +128,6 @@ The testbench drives the game core with one-clock button ticks, as the debouncer
 PASS: all checks passed
 ```
 
-**Changes from the 2023 source:** comment typos fixed, and one construct made standard-compliant. `{2'h0, direction*4}` uses an unsized constant inside a concatenation; ISE XST accepted it, but IEEE 1364 does not allow it and Icarus rejects it. It is now `{2'h0, direction*4'd4}`, which gives the same value for `direction ∈ {0, 1}`. Line endings were normalised to LF. Logic and constraints are otherwise unchanged.
-
 ## Usage
 
 ### Controls (Spartan-3E Starter Kit)
